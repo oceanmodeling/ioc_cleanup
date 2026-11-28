@@ -1,5 +1,8 @@
 # IOC Cleanup
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22181273.svg)](https://doi.org/10.5281/zenodo.22181273)
+[![Documentation](https://github.com/oceanmodeling/ioc_cleanup/actions/workflows/docs.yml/badge.svg)](https://oceanmodeling.github.io/ioc_cleanup/)
+
 Check the online [documentation](https://oceanmodeling.github.io/ioc_cleanup/)
 
 `ioc_cleanup` provides a

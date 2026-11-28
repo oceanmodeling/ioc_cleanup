@@ -6,6 +6,7 @@ from importlib.metadata import version
 import pandas as pd
 import pooch
 
+# Version DOI + md5 are rewritten by .github/workflows/zenodo.yml; everything else cites the concept DOI.
 ZENODO_DOI = "10.5281/zenodo.23241131"
 
 REGISTRY = pooch.create(
