@@ -10,6 +10,7 @@ import pathlib
 import re
 import tarfile
 import tomllib
+from collections.abc import Callable
 from typing import Any
 
 import requests
@@ -47,6 +48,19 @@ def update_constants(constants: pathlib.Path, doi: str, md5: str) -> None:
     constants.write_text(text)
 
 
+def get_draft_url(call: Callable[..., Any], latest_id: int) -> str:
+    depositions = call("GET", f"{ZENODO_API}/deposit/depositions", params={"size": 100, "sort": "mostrecent"})
+    draft = next(
+        (d for d in depositions if str(d.get("conceptrecid")) == CONCEPT_RECID and not d.get("submitted", False)),
+        None,
+    )
+    if draft is not None:
+        logger.info("resuming unpublished Zenodo draft %s", draft["id"])
+        return str(draft["links"]["latest_draft"])
+    new = call("POST", f"{ZENODO_API}/deposit/depositions/{latest_id}/actions/newversion")
+    return str(new["links"]["latest_draft"])
+
+
 def publish(archive: pathlib.Path, version: str, token: str) -> str:
     session = requests.Session()
     session.headers["Authorization"] = f"Bearer {token}"
@@ -56,12 +70,12 @@ def publish(archive: pathlib.Path, version: str, token: str) -> str:
 
     def call(method: str, url: str, **kwargs: Any) -> Any:
         r = session.request(method, url, timeout=TIMEOUT, **kwargs)
-        r.raise_for_status()
+        if not r.ok:
+            raise RuntimeError(f"{method} {url} returned {r.status_code}: {r.text[:2000]}")
         return r.json() if r.content else None
 
     latest = call("GET", f"{ZENODO_API}/records/{CONCEPT_RECID}/versions/latest")
-    new = call("POST", f"{ZENODO_API}/deposit/depositions/{latest['id']}/actions/newversion")
-    draft_url = new["links"]["latest_draft"]
+    draft_url = get_draft_url(call, latest["id"])
     draft = call("GET", draft_url)
     if not draft["files"]:
         call("POST", f"{ZENODO_API}/records/{draft['id']}/draft/actions/files-import")
