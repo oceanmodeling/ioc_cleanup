@@ -7,7 +7,7 @@ import pandas as pd
 import pooch
 
 # Version DOI + md5 are rewritten by .github/workflows/zenodo.yml; everything else cites the concept DOI.
-ZENODO_DOI = "10.5281/zenodo.23241131"
+ZENODO_DOI = "10.5281/zenodo.24629994"
 
 REGISTRY = pooch.create(
     path=pooch.os_cache("ioc_cleanup"),
@@ -15,7 +15,7 @@ REGISTRY = pooch.create(
     # Allows users to relocate the cache, e.g. on shared/HPC filesystems.
     env="IOC_CLEANUP_CACHE_DIR",
     registry={
-        "transformations.tar.gz": "md5:ef9e7761dd3353934606288917683d91",
+        "transformations.tar.gz": "md5:e91e43eb8a7710bd0daa423922c9e33a",
     },
 )
 
