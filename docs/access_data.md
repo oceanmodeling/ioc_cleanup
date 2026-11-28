@@ -40,7 +40,11 @@ this way and must be downloaded from Zenodo as described below.
 
 The full dataset is archived on Zenodo:
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23241131.svg)](https://doi.org/10.5281/zenodo.23241131)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22181273.svg)](https://doi.org/10.5281/zenodo.22181273)
+
+This DOI always resolves to the latest version. Every merge that changes
+`transformations/` publishes a new version with an updated
+`transformations.tar.gz`; the other archives are carried over unchanged.
 
 ### Contents
 
@@ -83,4 +87,4 @@ EGU General Assembly 2026, Vienna, Austria, 3–8 May 2026, EGU26-7777,
 https://doi.org/10.5194/egusphere-egu26-7777, 2026.
 ```
 
-Dataset DOI: [10.5281/zenodo.23241131](https://doi.org/10.5281/zenodo.23241131)
+Dataset DOI (all versions): [10.5281/zenodo.22181273](https://doi.org/10.5281/zenodo.22181273)

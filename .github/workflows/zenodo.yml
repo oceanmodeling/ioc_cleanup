@@ -1,0 +1,39 @@
+name: zenodo
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "transformations/**"
+  workflow_dispatch:
+
+concurrency:
+  group: zenodo
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Forks syncing master must not publish.
+    if: github.repository == 'oceanmodeling/ioc_cleanup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install requests==2.33.1
+      - run: python scripts/zenodo_release.py
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+      - name: Commit new version DOI
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: point transformations registry to new Zenodo version"
+          git pull --rebase
+          git push
